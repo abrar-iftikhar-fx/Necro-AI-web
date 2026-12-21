@@ -1,1375 +1,1110 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="gold-aura-light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LEVIAN AI PLUS</title>
-  <style>
-    /* --- CUSTOM FONTS (Supports both .otf and .ttf automatically) --- */
-    @font-face {
-      font-family: "RostexWeb";
-      src: url("./rostex.otf") format("opentype"),
-           url("./rostex.ttf") format("truetype");
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: "SFProWeb";
-      src: url("./sfpro.ttf") format("truetype"),
-           url("./sfpro.otf") format("opentype");
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: "AnuratiWeb";
-      src: url("./anurati.otf") format("opentype"),
-           url("./anurati.ttf") format("truetype");
-      font-display: swap;
-    }
-
-    /* --- CODE 2 CONIC ANGLE PROPERTIES --- */
-    @property --angle-1 {
-      syntax: "<angle>";
-      inherits: false;
-      initial-value: -75deg;
-    }
-
-    @property --angle-2 {
-      syntax: "<angle>";
-      inherits: false;
-      initial-value: -45deg;
-    }
-
-    /* --- ANIMATED FULL-SPECTRUM BACKGROUND GRADIENT PROPERTIES --- */
-    @property --grad-hue-1 {
-      syntax: "<angle>";
-      inherits: false;
-      initial-value: 0deg;
-    }
-
-    @property --grad-hue-2 {
-      syntax: "<angle>";
-      inherits: false;
-      initial-value: 135deg;
-    }
-
-    @property --grad-hue-3 {
-      syntax: "<angle>";
-      inherits: false;
-      initial-value: 250deg;
-    }
-
-    @property --grad-x1 {
-      syntax: "<percentage>";
-      inherits: false;
-      initial-value: 18%;
-    }
-
-    @property --grad-y1 {
-      syntax: "<percentage>";
-      inherits: false;
-      initial-value: 22%;
-    }
-
-    @property --grad-x2 {
-      syntax: "<percentage>";
-      inherits: false;
-      initial-value: 82%;
-    }
-
-    @property --grad-y2 {
-      syntax: "<percentage>";
-      inherits: false;
-      initial-value: 74%;
-    }
-
-    @property --grad-x3 {
-      syntax: "<percentage>";
-      inherits: false;
-      initial-value: 52%;
-    }
-
-    @property --grad-y3 {
-      syntax: "<percentage>";
-      inherits: false;
-      initial-value: 48%;
-    }
-
-    :root {
-      --anim--hover-time: 400ms;
-      --anim--hover-ease: cubic-bezier(0.25, 1, 0.5, 1);
-      --wog-spring: linear(
-        0 0%,
-        0.6091 3.69%,
-        1.0259 7.24%,
-        1.1733 9.05%,
-        1.283 10.92%,
-        1.3562 12.87%,
-        1.3948 14.95%,
-        1.4014 16.03%,
-        1.3999 17.16%,
-        1.3731 19.64%,
-        1.3202 22.27%,
-        1.1394 29.39%,
-        1.0582 33.17%,
-        0.9943 37.45%,
-        0.9734 39.64%,
-        0.9593 41.92%,
-        0.9505 45.08%,
-        0.9517 48.7%,
-        0.9924 63.02%,
-        1.0046 71.2%,
-        1.0061 78.24%,
-        1 100%
-      );
-      --text-white: #ffffff;
-      --rail-size: 84px;
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html,
-    body {
-      min-height: 100vh;
-      width: 100%;
-      background-color: #030306;
-      color: var(--text-white);
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    body {
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-
-    /* --- AUTOMATICALLY CHANGING FULL-SPECTRUM GRADIENT LAYER --- */
-    .bg-animated-gradient {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(
-          circle at var(--grad-x1) var(--grad-y1),
-          hsla(var(--grad-hue-1), 92%, 48%, 0.36) 0%,
-          transparent 54%
-        ),
-        radial-gradient(
-          circle at var(--grad-x2) var(--grad-y2),
-          hsla(var(--grad-hue-2), 90%, 46%, 0.32) 0%,
-          transparent 56%
-        ),
-        radial-gradient(
-          circle at var(--grad-x3) var(--grad-y3),
-          hsla(var(--grad-hue-3), 88%, 42%, 0.28) 0%,
-          transparent 62%
-        ),
-        #030306;
-      animation: ambientGradientShift 24s linear infinite;
-    }
-
-    @keyframes ambientGradientShift {
-      0% {
-        --grad-hue-1: 0deg;
-        --grad-hue-2: 130deg;
-        --grad-hue-3: 235deg;
-        --grad-x1: 18%;
-        --grad-y1: 22%;
-        --grad-x2: 82%;
-        --grad-y2: 75%;
-        --grad-x3: 48%;
-        --grad-y3: 52%;
-      }
-      20% {
-        --grad-hue-1: 28deg;
-        --grad-hue-2: 195deg;
-        --grad-hue-3: 280deg;
-        --grad-x1: 42%;
-        --grad-y1: 18%;
-        --grad-x2: 76%;
-        --grad-y2: 36%;
-        --grad-x3: 25%;
-        --grad-y3: 76%;
-      }
-      40% {
-        --grad-hue-1: 52deg;
-        --grad-hue-2: 235deg;
-        --grad-hue-3: 355deg;
-        --grad-x1: 78%;
-        --grad-y1: 26%;
-        --grad-x2: 32%;
-        --grad-y2: 78%;
-        --grad-x3: 58%;
-        --grad-y3: 46%;
-      }
-      60% {
-        --grad-hue-1: 135deg;
-        --grad-hue-2: 282deg;
-        --grad-hue-3: 26deg;
-        --grad-x1: 72%;
-        --grad-y1: 74%;
-        --grad-x2: 22%;
-        --grad-y2: 30%;
-        --grad-x3: 60%;
-        --grad-y3: 24%;
-      }
-      80% {
-        --grad-hue-1: 195deg;
-        --grad-hue-2: 358deg;
-        --grad-hue-3: 50deg;
-        --grad-x1: 28%;
-        --grad-y1: 68%;
-        --grad-x2: 74%;
-        --grad-y2: 24%;
-        --grad-x3: 46%;
-        --grad-y3: 64%;
-      }
-      100% {
-        --grad-hue-1: 360deg;
-        --grad-hue-2: 490deg;
-        --grad-hue-3: 595deg;
-        --grad-x1: 18%;
-        --grad-y1: 22%;
-        --grad-x2: 82%;
-        --grad-y2: 75%;
-        --grad-x3: 48%;
-        --grad-y3: 52%;
-      }
-    }
-
-    /* Dotted Grid SVG */
-    .bg-grid-svg {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    /* --- PERSISTENT TOP-LEFT LOGO SQUARE --- */
-    .corner-logo-anchor {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: var(--rail-size);
-      height: var(--rail-size);
-      padding: 6px;
-      z-index: 80;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      text-decoration: none;
-    }
-
-    .logo-box {
-      width: 72px;
-      height: 72px;
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: transparent;
-      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
-                  background 0.25s ease;
-    }
-
-    .corner-logo-anchor:hover .logo-box {
-      transform: scale(1.05);
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    .brand-logo {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-
-    /* --- MORPHING RIBBON SHELL (Top Banner -> Left Windows 11 Taskbar) --- */
-    .ribbon-shell {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: var(--rail-size);
-      z-index: 60;
-      background: rgba(12, 12, 16, 0.56);
-      backdrop-filter: blur(20px) saturate(170%);
-      -webkit-backdrop-filter: blur(20px) saturate(170%);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-      border-right: 1px solid transparent;
-      overflow: visible;
-    }
-
-    .ribbon-shell.is-vertical {
-      width: var(--rail-size);
-      height: 100vh;
-      border-bottom-color: transparent;
-      border-right: 1px solid rgba(255, 255, 255, 0.16);
-    }
-
-    .top-banner-inner {
-      width: 100%;
-      height: 100%;
-      padding: 6px 28px 6px calc(var(--rail-size) + 10px);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      transition: opacity 0.24s ease, transform 0.28s ease;
-    }
-
-    .top-banner-inner.is-wiped {
-      opacity: 0;
-      transform: translateX(-18px);
-      pointer-events: none;
-    }
-
-    .top-banner-inner.is-hidden {
-      display: none;
-    }
-
-    .brand-title {
-      font-family: "RostexWeb", "Rostex", sans-serif;
-      font-size: clamp(1rem, 2vw, 1.5rem);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-white);
-      line-height: 1;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    /* --- WINDOWS 11 STYLE VERTICAL TASKBAR INTERIOR --- */
-    .left-taskbar-inner {
-      display: none;
-      width: 100%;
-      height: 100%;
-      padding-top: var(--rail-size);
-      padding-bottom: 24px;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .left-taskbar-inner.is-visible {
-      display: flex;
-    }
-
-    .taskbar-dock {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-    }
-
-    /* --- CODE 2 BUTTON SYSTEM ADAPTED FOR DARK LIQUID GLASS --- */
-    .button-wrap {
-      --btn-font-size: clamp(1rem, 1.5vw, 1.35rem);
-      --btn-radius: 999vw;
-      position: relative;
-      z-index: 2;
-      border-radius: var(--btn-radius);
-      background: transparent;
-      pointer-events: none;
-      font-size: var(--btn-font-size);
-      transition: all var(--anim--hover-time) var(--anim--hover-ease);
-    }
-
-    .button-shadow {
-      --shadow-cuttoff-fix: 2em;
-      position: absolute;
-      width: calc(100% + var(--shadow-cuttoff-fix));
-      height: calc(100% + var(--shadow-cuttoff-fix));
-      top: calc(0% - var(--shadow-cuttoff-fix) / 2);
-      left: calc(0% - var(--shadow-cuttoff-fix) / 2);
-      filter: blur(clamp(2px, 0.125em, 12px));
-      overflow: visible;
-      pointer-events: none;
-    }
-
-    .button-shadow::after {
-      content: "";
-      position: absolute;
-      z-index: 0;
-      inset: 0;
-      border-radius: var(--btn-radius);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06));
-      width: calc(100% - var(--shadow-cuttoff-fix) - 0.25em);
-      height: calc(100% - var(--shadow-cuttoff-fix) - 0.25em);
-      top: calc(var(--shadow-cuttoff-fix) - 0.5em);
-      left: calc(var(--shadow-cuttoff-fix) - 0.875em);
-      padding: 0.125em;
-      box-sizing: border-box;
-      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      mask-composite: exclude;
-      -webkit-mask-composite: xor;
-      transition: all var(--anim--hover-time) var(--anim--hover-ease);
-      overflow: visible;
-      opacity: 1;
-    }
-
-    .code2-btn {
-      --border-width: clamp(1px, 0.0625em, 4px);
-      all: unset;
-      cursor: pointer;
-      position: relative;
-      -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
-      pointer-events: auto;
-      z-index: 3;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(
-        -75deg,
-        rgba(255, 255, 255, 0.06),
-        rgba(255, 255, 255, 0.22),
-        rgba(255, 255, 255, 0.06)
-      );
-      border-radius: var(--btn-radius);
-      box-shadow:
-        inset 0 0.125em 0.125em rgba(255, 255, 255, 0.14),
-        inset 0 -0.125em 0.125em rgba(255, 255, 255, 0.5),
-        0 0.25em 0.125em -0.125em rgba(0, 0, 0, 0.45),
-        0 0 0.1em 0.25em inset rgba(255, 255, 255, 0.2),
-        0 0 0 0 rgba(255, 255, 255, 1);
-      backdrop-filter: blur(clamp(1px, 0.125em, 4px)) saturate(160%);
-      -webkit-backdrop-filter: blur(clamp(1px, 0.125em, 4px)) saturate(160%);
-      transition: all var(--anim--hover-time) var(--anim--hover-ease);
-    }
-
-    .code2-btn:hover {
-      transform: scale(0.975);
-      backdrop-filter: blur(0.01em) saturate(180%);
-      -webkit-backdrop-filter: blur(0.01em) saturate(180%);
-      box-shadow:
-        inset 0 0.125em 0.125em rgba(255, 255, 255, 0.18),
-        inset 0 -0.125em 0.125em rgba(255, 255, 255, 0.65),
-        0 0.15em 0.05em -0.1em rgba(0, 0, 0, 0.5),
-        0 0 0.05em 0.1em inset rgba(255, 255, 255, 0.5),
-        0 0 0 0 rgba(255, 255, 255, 1);
-    }
-
-    .code2-btn span {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      user-select: none;
-      font-family: "SFProWeb", -apple-system, BlinkMacSystemFont, sans-serif;
-      letter-spacing: -0.02em;
-      font-weight: 500;
-      font-size: 1em;
-      color: rgba(255, 255, 255, 0.96);
-      text-shadow: 0em 0.2em 0.08em rgba(0, 0, 0, 0.45);
-      transition: all var(--anim--hover-time) var(--anim--hover-ease);
-      padding-inline: 1.5em;
-      padding-block: 0.875em;
-    }
-
-    .code2-btn:hover span {
-      text-shadow: 0.025em 0.025em 0.04em rgba(0, 0, 0, 0.55);
-    }
-
-    .code2-btn span::after {
-      content: "";
-      display: block;
-      position: absolute;
-      width: calc(100% - var(--border-width));
-      height: calc(100% - var(--border-width));
-      top: calc(0% + var(--border-width) / 2);
-      left: calc(0% + var(--border-width) / 2);
-      box-sizing: border-box;
-      border-radius: var(--btn-radius);
-      overflow: clip;
-      background: linear-gradient(
-        var(--angle-2),
-        rgba(255, 255, 255, 0) 0%,
-        rgba(255, 255, 255, 0.5) 40% 50%,
-        rgba(255, 255, 255, 0) 55%
-      );
-      z-index: 3;
-      mix-blend-mode: screen;
-      pointer-events: none;
-      background-size: 200% 200%;
-      background-position: 0% 50%;
-      background-repeat: no-repeat;
-      transition:
-        background-position calc(var(--anim--hover-time) * 1.25) var(--anim--hover-ease),
-        --angle-2 calc(var(--anim--hover-time) * 1.25) var(--anim--hover-ease);
-    }
-
-    .code2-btn:hover span::after {
-      background-position: 25% 50%;
-    }
-
-    .code2-btn:active span::after {
-      background-position: 50% 15%;
-      --angle-2: -15deg;
-    }
-
-    @media (hover: none) and (pointer: coarse) {
-      .code2-btn span::after,
-      .code2-btn:active span::after {
-        --angle-2: -45deg;
-      }
-    }
-
-    .code2-btn::after {
-      content: "";
-      position: absolute;
-      z-index: 1;
-      inset: 0;
-      border-radius: var(--btn-radius);
-      width: calc(100% + var(--border-width));
-      height: calc(100% + var(--border-width));
-      top: calc(0% - var(--border-width) / 2);
-      left: calc(0% - var(--border-width) / 2);
-      padding: var(--border-width);
-      box-sizing: border-box;
-      background:
-        conic-gradient(
-          from var(--angle-1) at 50% 50%,
-          rgba(255, 255, 255, 0.8),
-          rgba(255, 255, 255, 0.05) 5% 40%,
-          rgba(255, 255, 255, 0.8) 50%,
-          rgba(255, 255, 255, 0.05) 60% 95%,
-          rgba(255, 255, 255, 0.8)
-        ),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.25));
-      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      mask-composite: exclude;
-      -webkit-mask-composite: xor;
-      transition:
-        all var(--anim--hover-time) var(--anim--hover-ease),
-        --angle-1 500ms ease;
-      box-shadow: inset 0 0 0 calc(var(--border-width) / 2) rgba(255, 255, 255, 0.45);
-    }
-
-    .code2-btn:hover::after {
-      --angle-1: -125deg;
-    }
-
-    .code2-btn:active::after {
-      --angle-1: -75deg;
-    }
-
-    @media (hover: none) and (pointer: coarse) {
-      .code2-btn::after,
-      .code2-btn:hover::after,
-      .code2-btn:active::after {
-        --angle-1: -75deg;
-      }
-    }
-
-    .button-wrap:has(.code2-btn:hover) .button-shadow {
-      filter: blur(clamp(2px, 0.0625em, 6px));
-      transition: filter var(--anim--hover-time) var(--anim--hover-ease);
-    }
-
-    .button-wrap:has(.code2-btn:hover) .button-shadow::after {
-      top: calc(var(--shadow-cuttoff-fix) - 0.875em);
-      opacity: 1;
-    }
-
-    .button-wrap:has(.code2-btn:active) {
-      transform: rotate3d(1, 0, 0, 25deg);
-    }
-
-    .button-wrap:has(.code2-btn:active) .code2-btn {
-      box-shadow:
-        inset 0 0.125em 0.125em rgba(255, 255, 255, 0.14),
-        inset 0 -0.125em 0.125em rgba(255, 255, 255, 0.55),
-        0 0.125em 0.125em -0.125em rgba(0, 0, 0, 0.45),
-        0 0 0.1em 0.25em inset rgba(255, 255, 255, 0.25),
-        0 0.225em 0.05em 0 rgba(0, 0, 0, 0.25),
-        0 0.25em 0 0 rgba(255, 255, 255, 0.65),
-        inset 0 0.25em 0.05em 0 rgba(0, 0, 0, 0.35);
-    }
-
-    .button-wrap:has(.code2-btn:active) .button-shadow {
-      filter: blur(clamp(2px, 0.125em, 12px));
-    }
-
-    .button-wrap:has(.code2-btn:active) .button-shadow::after {
-      top: calc(var(--shadow-cuttoff-fix) - 0.5em);
-      opacity: 0.75;
-    }
-
-    .button-wrap:has(.code2-btn:active) span {
-      text-shadow: 0.025em 0.25em 0.08em rgba(0, 0, 0, 0.55);
-    }
-
-    /* Specific button sizing variants */
-    .nav-right-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-      flex-shrink: 0;
-    }
-
-    .wrap-banner-trigger {
-      --btn-font-size: 0.95rem;
-      --btn-radius: 999vw;
-    }
-
-    .wrap-banner-trigger .code2-btn span {
-      padding-inline: 1.35em;
-      padding-block: 0.72em;
-      letter-spacing: 0.02em;
-    }
-
-    .wrap-hero-pill {
-      --btn-font-size: clamp(1rem, 1.35vw, 1.25rem);
-      --btn-radius: 999vw;
-    }
-
-    .wrap-hero-pill .code2-btn span {
-      font-family: "AnuratiWeb", "Anurati", sans-serif;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      padding-inline: 2.2em;
-      padding-block: 0.95em;
-    }
-
-    /* Windows 11 Style Left Taskbar Rounded-Square Buttons */
-    .taskbar-item-wrap {
-      --btn-font-size: 0.92rem;
-      --btn-radius: 16px;
-      position: relative;
-      border-radius: 16px;
-      opacity: 0;
-      transform: translateX(-20px) scale(0.86);
-    }
-
-    .taskbar-square-btn {
-      width: 56px;
-      height: 56px;
-    }
-
-    .taskbar-square-btn span {
-      width: 100%;
-      height: 100%;
-      padding: 0;
-      font-family: "AnuratiWeb", "Anurati", sans-serif;
-      font-size: 0.92rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    /* Outlined active state with the same rounded-square shape */
-    .taskbar-item-wrap.is-active {
-      outline: 2.5px solid rgba(255, 255, 255, 0.95);
-      outline-offset: 4px;
-      box-shadow: 0 0 18px rgba(255, 255, 255, 0.35);
-    }
-
-    .taskbar-item-wrap.is-active .taskbar-square-btn {
-      background: linear-gradient(
-        -75deg,
-        rgba(255, 255, 255, 0.16),
-        rgba(255, 255, 255, 0.36),
-        rgba(255, 255, 255, 0.16)
-      );
-    }
-
-    /* Large Code 2 Button under Description */
-    .wrap-version-launch {
-      --btn-font-size: clamp(1.15rem, 1.8vw, 1.65rem);
-      --btn-radius: 999vw;
-    }
-
-    .wrap-version-launch .code2-btn span {
-      font-family: "AnuratiWeb", "Anurati", sans-serif;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      padding-inline: 2.5em;
-      padding-block: 1.05em;
-    }
-
-    .minimal-arrow {
-      width: 15px;
-      height: 15px;
-      stroke: currentColor;
-      stroke-width: 1.8;
-      fill: none;
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    [aria-expanded="true"] .minimal-arrow {
-      transform: rotate(180deg);
-    }
-
-    /* --- CODE 1 LIQUID GOO DROP-DOWN --- */
-    .explore-cluster {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .goo-dropdown {
-      position: relative;
-      width: 320px;
-      margin-top: 10px;
-      filter: url(#goo);
-      pointer-events: none;
-    }
-
-    .goo-dropdown.is-open {
-      pointer-events: auto;
-    }
-
-    .goo-dropdown--top {
-      position: absolute;
-      top: 56px;
-      right: 0;
-      width: 260px;
-      margin-top: 0;
-      z-index: 70;
-    }
-
-    .goo-items {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 0 24px;
-    }
-
-    .wog-drop-btn {
-      width: 280px;
-      padding: 15px 26px;
-      border-radius: 9999px;
-      border: 2px solid rgba(232, 228, 214, 0.88);
-      cursor: pointer;
-      text-decoration: none;
-      text-align: center;
-      font-family: "AnuratiWeb", "Anurati", sans-serif;
-      font-size: 0.96rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--text-white);
-      background: linear-gradient(
-        180deg,
-        rgba(46, 51, 62, 0.96) 0%,
-        rgba(20, 23, 30, 0.98) 100%
-      );
-      box-shadow:
-        inset 0 2px 1px rgba(255, 255, 255, 0.35),
-        0 8px 18px rgba(0, 0, 0, 0.75);
-      opacity: 0;
-      transform: translateY(-44px) scaleY(0.75) scaleX(0.9);
-      transition:
-        transform 0.6s var(--wog-spring),
-        opacity 0.25s ease-out,
-        background 0.2s ease,
-        border-color 0.2s ease;
-    }
-
-    .goo-dropdown--top .wog-drop-btn {
-      width: 240px;
-      font-size: 0.85rem;
-      padding: 13px 20px;
-    }
-
-    .goo-dropdown.is-open .wog-drop-btn {
-      opacity: 1;
-      transform: translateY(0) scaleY(1) scaleX(1);
-      transition-delay: calc(var(--idx, 0) * 70ms);
-    }
-
-    .wog-drop-btn:hover {
-      background: linear-gradient(
-        180deg,
-        rgba(70, 77, 94, 0.98) 0%,
-        rgba(34, 38, 48, 1) 100%
-      );
-      border-color: #ffffff;
-      transform: translateY(-2px) scale(1.03);
-    }
-
-    /* --- MAIN STAGE & VERSION DETAIL STAGE --- */
-    .main-viewport {
-      position: relative;
-      z-index: 10;
-      flex: 1;
-      width: 100%;
-      min-height: 100vh;
-      padding-top: var(--rail-size);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: padding-left 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                  padding-top 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    body.mode-version .main-viewport {
-      padding-top: 0;
-      padding-left: var(--rail-size);
-    }
-
-    .hero-stage {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 40px 24px 120px;
-      transition: opacity 0.3s ease, transform 0.35s ease;
-    }
-
-    .hero-stage.is-hidden {
-      display: none;
-    }
-
-    .hero-title {
-      font-family: "AnuratiWeb", "Anurati", sans-serif;
-      font-size: clamp(1.65rem, 3.8vw, 3.4rem);
-      line-height: 1.38;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-white);
-      max-width: 1060px;
-      margin-bottom: 52px;
-      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
-    }
-
-    .version-stage {
-      display: none;
-      width: 100%;
-      max-width: 920px;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 48px 32px;
-    }
-
-    .version-stage.is-visible {
-      display: flex;
-    }
-
-    .ltr-reveal {
-      opacity: 0;
-      transform: translateX(-34px);
-      clip-path: inset(0 100% 0 0);
-    }
-
-    .version-hero-title {
-      font-family: "RostexWeb", "Rostex", sans-serif;
-      font-size: clamp(2.4rem, 5.6vw, 4.8rem);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-white);
-      line-height: 1.1;
-      margin-bottom: 22px;
-      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.7);
-    }
-
-    .version-description {
-      font-family: "SFProWeb", -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: clamp(1.05rem, 1.8vw, 1.35rem);
-      font-weight: 400;
-      line-height: 1.6;
-      color: rgba(255, 255, 255, 0.86);
-      max-width: 640px;
-      margin-bottom: 44px;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
-    }
-
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    @media (max-width: 640px) {
-      :root {
-        --rail-size: 68px;
-      }
-      .logo-box {
-        width: 56px;
-        height: 56px;
-      }
-      .top-banner-inner {
-        padding: 6px 14px 6px calc(var(--rail-size) + 6px);
-      }
-      .taskbar-square-btn {
-        width: 46px;
-        height: 46px;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Necro AI</title>
+    <link rel="icon" type="image/png" href="LEVIANICON.png">
+
+    <style>
+        @font-face {
+            font-family: 'Anurati';
+            src: url('./Anurati-Regular.otf') format('opentype'),
+                 url('./anurati.otf') format('opentype'),
+                 url('./anurati.ttf') format('truetype');
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'RostexWeb';
+            src: url('./rostex.otf') format('opentype'),
+                 url('./rostex.ttf') format('truetype');
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'SFProWeb';
+            src: url('./sfpro.ttf') format('truetype'),
+                 url('./sfpro.otf') format('opentype');
+            font-display: swap;
+        }
+
+        @property --angle-1 {
+            syntax: "<angle>";
+            inherits: false;
+            initial-value: -75deg;
+        }
+
+        @property --angle-2 {
+            syntax: "<angle>";
+            inherits: false;
+            initial-value: -45deg;
+        }
+
+        @property --plus-hue {
+            syntax: "<angle>";
+            inherits: true;
+            initial-value: 0deg;
+        }
+
+        .anurati-font, .brand-name, #beta-text {
+            font-family: 'Anurati', 'RostexWeb', sans-serif !important;
+            text-transform: uppercase !important;
+        }
+
+        /* Locked Theme: Gold & Aura Light */
+        :root,
+        [data-theme="gold-aura-light"] {
+            --bg-color: #f6f2e9;
+            --glass-bg: rgba(255, 252, 245, 0.72);
+            --glass-surface: linear-gradient(
+                -75deg,
+                rgba(255, 251, 240, 0.65),
+                rgba(247, 226, 166, 0.55),
+                rgba(255, 252, 245, 0.72)
+            );
+            --glass-border: rgba(184, 134, 11, 0.26);
+            --glass-hover: rgba(212, 175, 55, 0.14);
+            --glass-rim: rgba(255, 255, 255, 0.95);
+            --text-main: #1f1a10;
+            --text-muted: #6e5f3d;
+            --accent: #c59b27;
+            --accent-glow: rgba(212, 175, 55, 0.28);
+            --user-bubble: rgba(212, 175, 55, 0.16);
+            --sidebar-width: 270px;
+            --anim--hover-time: 400ms;
+            --anim--hover-ease: cubic-bezier(0.25, 1, 0.5, 1);
+            --plus-hue: 42deg;
+            --c2-conic-dark: rgba(140, 102, 14, 0.35);
+            --c2-conic-light: rgba(255, 250, 232, 0.92);
+            --c2-sheen: rgba(255, 245, 204, 0.85);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'SFProWeb', 'Segoe UI', system-ui, sans-serif;
+            overflow: hidden;
+            display: flex;
+            position: relative;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Ambient Gold & Aura Refraction Orbs */
+        .liquid-ambient {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .liquid-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(88px);
+            opacity: 0.42;
+            animation: orbDrift 18s ease-in-out infinite alternate;
+        }
+
+        .liquid-orb.orb-1 {
+            width: 440px;
+            height: 440px;
+            background: radial-gradient(circle, #f3d27a, #d4af37);
+            top: -120px;
+            left: 18%;
+        }
+
+        .liquid-orb.orb-2 {
+            width: 390px;
+            height: 390px;
+            background: radial-gradient(circle, #fff8dc, #e5c158);
+            bottom: -110px;
+            right: 12%;
+            animation-delay: -7s;
+        }
+
+        @keyframes orbDrift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(45px, -35px) scale(1.15); }
+        }
+
+        .glass {
+            background: var(--glass-surface);
+            background-color: var(--glass-bg);
+            backdrop-filter: blur(22px) saturate(165%);
+            -webkit-backdrop-filter: blur(22px) saturate(165%);
+            border: 1px solid var(--glass-border);
+            box-shadow:
+                inset 0 1px 1px var(--glass-rim),
+                inset 0 -1px 2px rgba(197, 155, 39, 0.14),
+                0 12px 32px rgba(120, 92, 24, 0.12);
+        }
+
+        .c2-btn {
+            --border-width: clamp(1px, 0.08rem, 2.5px);
+            position: relative;
+            cursor: pointer;
+            -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+            background: linear-gradient(
+                -75deg,
+                rgba(255, 250, 232, 0.45),
+                rgba(235, 200, 108, 0.42),
+                rgba(255, 250, 232, 0.45)
+            );
+            color: var(--text-main);
+            border: none;
+            border-radius: 999vw;
+            box-shadow:
+                inset 0 1.5px 3px rgba(255, 255, 255, 0.8),
+                inset 0 -2px 5px rgba(166, 124, 19, 0.2),
+                0 8px 22px rgba(138, 104, 20, 0.14);
+            backdrop-filter: blur(4px) saturate(160%);
+            -webkit-backdrop-filter: blur(4px) saturate(160%);
+            transition:
+                transform var(--anim--hover-time) var(--anim--hover-ease),
+                box-shadow var(--anim--hover-time) var(--anim--hover-ease),
+                color var(--anim--hover-time) var(--anim--hover-ease);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+            user-select: none;
+            text-decoration: none;
+        }
+
+        .c2-btn:hover {
+            transform: scale(0.985);
+            box-shadow:
+                inset 0 2px 5px rgba(255, 255, 255, 0.92),
+                0 10px 26px var(--accent-glow);
+        }
+
+        .c2-btn:active {
+            transform: scale(0.96);
+        }
+
+        .c2-btn > .c2-label {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            border-radius: inherit;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .model-pill {
+            padding: 7px 13px;
+            font-size: 12px;
+            color: var(--text-main);
+            border: 1px solid var(--glass-border);
+            white-space: nowrap;
+            cursor: default;
+        }
+
+        #sidebar {
+            width: var(--sidebar-width);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--glass-border);
+            border-top: none;
+            border-bottom: none;
+            border-left: none;
+            border-radius: 0;
+            z-index: 20;
+            padding: 20px 15px;
+            gap: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .brand-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        #top-left-logo {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+            opacity: 0.95;
+            filter: drop-shadow(0 0 8px var(--accent-glow));
+        }
+
+        .brand-name {
+            font-size: 15px;
+            letter-spacing: 2px;
+        }
+
+        .glass-btn {
+            padding: 10px 16px;
+            font-size: 13px;
+            width: 100%;
+        }
+
+        .settings-btn > .c2-label {
+            width: 100%;
+            justify-content: flex-start;
+            gap: 12px;
+        }
+
+        .settings-icon-wrapper {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .settings-icon {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .glass-btn.settings-btn:hover .settings-icon {
+            transform: rotate(90deg);
+        }
+
+        #history-list {
+            flex-grow: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 2px;
+        }
+
+        .history-item {
+            padding: 10px 14px;
+            font-size: 13px;
+            color: var(--text-muted);
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .history-item > .c2-label {
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .history-item-title {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 185px;
+            cursor: pointer;
+        }
+
+        .history-item.active {
+            color: var(--text-main);
+            box-shadow:
+                inset 0 0 0 1px var(--accent),
+                0 0 14px var(--accent-glow);
+        }
+
+        .delete-btn {
+            width: 24px;
+            height: 24px;
+            padding: 0;
+            font-size: 13px;
+            color: #b42318;
+            flex-shrink: 0;
+        }
+
+        .sidebar-footer {
+            border-top: 1px solid var(--glass-border);
+            padding-top: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        #main-content {
+            flex-grow: 1;
+            position: relative;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #landing-ui {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            z-index: 5;
+            pointer-events: none;
+            padding-bottom: 60px;
+        }
+
+        #beta-text {
+            font-size: 14px;
+            letter-spacing: 5px;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        #hero-logo-center {
+            width: 180px;
+            height: 180px;
+            object-fit: contain;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 24px var(--accent-glow));
+        }
+
+        #hero-text {
+            font-size: 24px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        body.chat-active #landing-ui {
+            opacity: 0;
+            transform: scale(0.95) translateY(-20px);
+            pointer-events: none;
+        }
+
+        @keyframes auraOrbit {
+            0% { transform: rotate(0deg) scale(1.12); }
+            50% { transform: rotate(180deg) scale(1.2); }
+            100% { transform: rotate(360deg) scale(1.12); }
+        }
+
+        #necroAuraBg {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0;
+            overflow: hidden;
+            transition: opacity 0.45s ease;
+        }
+
+        body:not(.chat-active) #necroAuraBg {
+            opacity: 1;
+        }
+
+        #necroAuraBg::before {
+            content: "";
+            position: absolute;
+            inset: -25%;
+            background:
+                radial-gradient(circle at 20% 25%, rgba(235, 195, 82, 0.36), transparent 52%),
+                radial-gradient(circle at 80% 25%, rgba(255, 246, 209, 0.55), transparent 54%),
+                radial-gradient(circle at 52% 82%, rgba(197, 155, 39, 0.28), transparent 55%);
+            filter: blur(50px);
+            animation: auraOrbit 18s linear infinite;
+        }
+
+        #chat-stream {
+            position: relative;
+            flex-grow: 1;
+            padding: 36px 10%;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            padding-bottom: 150px;
+            z-index: 4;
+        }
+
+        body.chat-active #chat-stream { opacity: 1; }
+
+        .msg-wrapper { display: flex; width: 100%; gap: 14px; align-items: flex-start; }
+        .msg-wrapper.user-wrapper { justify-content: flex-end; }
+
+        .ai-avatar {
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
+            flex-shrink: 0;
+            filter: drop-shadow(0 0 8px var(--accent-glow));
+        }
+
+        .ai-avatar.thinking { animation: spin 1.6s linear infinite; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        .msg {
+            max-width: 78%;
+            line-height: 1.6;
+            font-size: 15px;
+            padding: 14px 20px;
+            border-radius: 16px;
+            word-wrap: break-word;
+        }
+
+        .msg.user {
+            background: var(--glass-surface);
+            background-color: var(--user-bubble);
+            border: 1px solid var(--glass-border);
+            border-bottom-right-radius: 4px;
+        }
+
+        .msg.ai {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            border-bottom-left-radius: 4px;
+        }
+
+        .code-block-box {
+            margin: 14px 0;
+            border-radius: 14px;
+            overflow: hidden;
+            background: rgba(255, 252, 245, 0.88);
+            border: 1px solid var(--glass-border);
+        }
+
+        .code-block-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 14px;
+            background: var(--glass-surface);
+            border-bottom: 1px solid var(--glass-border);
+            gap: 10px;
+        }
+
+        .code-lang-badge {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .code-block-actions { display: flex; align-items: center; gap: 8px; }
+        .code-action-btn { padding: 5px 12px; font-size: 11px; }
+
+        .code-block-pre {
+            margin: 0;
+            padding: 14px 16px;
+            overflow-x: auto;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 13px;
+            line-height: 1.55;
+            color: var(--text-main);
+        }
+
+        .inline-code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.9em;
+            padding: 2px 6px;
+            border-radius: 6px;
+            background: var(--glass-hover);
+            border: 1px solid var(--glass-border);
+        }
+
+        .typing-cursor {
+            font-weight: bold;
+            color: var(--accent);
+            animation: blink 0.5s steps(2, start) infinite;
+        }
+
+        @keyframes blink { to { visibility: hidden; } }
+
+        #input-container {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            max-width: 800px;
+            border-radius: 22px;
+            padding: 10px 16px;
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+            cursor: text;
+            z-index: 100;
+        }
+
+        #input-container:focus-within {
+            border-color: var(--accent);
+            box-shadow: inset 0 1px 1px var(--glass-rim), 0 10px 36px var(--accent-glow);
+        }
+
+        textarea {
+            flex-grow: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 15px;
+            resize: none;
+            min-height: 24px;
+            max-height: 120px;
+            padding: 8px 0;
+            overflow-y: auto;
+        }
+
+        textarea::placeholder { color: var(--text-muted); }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 4px;
+        }
+
+        .send-btn {
+            width: 38px;
+            height: 38px;
+            padding: 0;
+            color: var(--text-main);
+            flex-shrink: 0;
+        }
+
+        .send-btn svg { width: 17px; height: 17px; fill: currentColor; }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(31, 26, 16, 0.35);
+            backdrop-filter: blur(10px);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+
+        .settings-card {
+            width: 90%;
+            max-width: 440px;
+            padding: 25px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .settings-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 12px;
+        }
+
+        .settings-title { font-size: 18px; font-weight: 600; }
+        .close-modal { width: 32px; height: 32px; padding: 0; font-size: 15px; }
+        .settings-section { display: flex; flex-direction: column; gap: 10px; }
+        .settings-label { font-size: 12px; color: var(--text-muted); font-weight: 600; letter-spacing: 0.6px; }
+
+        .locked-theme-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: var(--glass-hover);
+            border: 1px solid var(--glass-border);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .gold-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fff3c4, #d4af37);
+            box-shadow: 0 0 8px var(--accent-glow);
+        }
+
+        @media (max-width: 768px) {
+            #sidebar {
+                position: fixed;
+                left: 0;
+                top: 0;
+                transform: translateX(-100%);
+            }
+            #sidebar.open { transform: translateX(0); }
+            #input-container { width: 92%; }
+            .msg { max-width: 88%; }
+        }
+    </style>
 </head>
 <body>
-
-  <!-- Automatically Changing Full-Spectrum Gradient Layer -->
-  <div class="bg-animated-gradient" aria-hidden="true"></div>
-
-  <!-- Dotted Grid SVG -->
-  <svg class="bg-grid-svg" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <pattern id="dottedGrid" width="30" height="30" patternUnits="userSpaceOnUse">
-        <circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.15)" />
-      </pattern>
-    </defs>
-    <rect width="100%" height="100%" fill="url(#dottedGrid)" />
-  </svg>
-
-  <!-- Code 1 SVG #goo Filter -->
-  <svg class="sr-only" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <filter id="goo">
-        <feGaussianBlur
-          id="gooBlur"
-          in="SourceGraphic"
-          stdDeviation="8"
-          result="blur"
-        />
-        <feColorMatrix
-          id="gooMatrix"
-          in="blur"
-          type="matrix"
-          values="
-            1 0 0 0 0
-            0 1 0 0 0
-            0 0 1 0 0
-            0 0 0 18 -8
-          "
-          result="goo"
-        />
-        <feComposite in="SourceGraphic" in2="goo" operator="atop" />
-      </filter>
-    </defs>
-  </svg>
-
-  <!-- PERSISTENT TOP-LEFT LOGO SQUARE -->
-  <a href="#" class="corner-logo-anchor" id="logoHomeBtn" title="Return to LEVIAN AI PLUS Home">
-    <div class="logo-box">
-      <img src="lvplus.png" alt="LEVIAN AI PLUS" class="brand-logo" />
-    </div>
-  </a>
-
-  <!-- MORPHING RIBBON (Top Banner <-> Left Vertical Taskbar) -->
-  <aside class="ribbon-shell" id="ribbonShell">
-    <div class="top-banner-inner" id="topBannerInner">
-      <a href="#" class="brand-title" id="brandTitleHome">LEVIAN AI PLUS</a>
-
-      <div class="nav-right-wrap">
-        <div class="button-wrap wrap-banner-trigger">
-          <button
-            type="button"
-            class="code2-btn"
-            id="bannerExploreBtn"
-            aria-expanded="false"
-            aria-controls="bannerGooDropdown"
-          >
-            <span>
-              <span>Explore versions</span>
-              <svg class="minimal-arrow" viewBox="0 0 24 24">
-                <polyline points="6 9 12 15 18 9" />
-              </svg>
-            </span>
-          </button>
-          <div class="button-shadow"></div>
-        </div>
-
-        <div class="goo-dropdown goo-dropdown--top" id="bannerGooDropdown">
-          <div class="goo-items" id="bannerVersionItems"></div>
-        </div>
-      </div>
+    <div class="liquid-ambient" aria-hidden="true">
+        <div class="liquid-orb orb-1"></div>
+        <div class="liquid-orb orb-2"></div>
     </div>
 
-    <nav class="left-taskbar-inner" id="leftTaskbarInner" aria-label="Version Taskbar">
-      <div class="taskbar-dock" id="taskbarDock"></div>
-    </nav>
-  </aside>
+    <div id="necroAuraBg" aria-hidden="true"></div>
 
-  <!-- MAIN VIEWPORT -->
-  <main class="main-viewport">
-    <section class="hero-stage" id="heroStage">
-      <h1 class="hero-title">
-        WE'VE BEEN IMPROVING OVER THE DECADES. COME AND EXPLORE OUR HISTORY WITH US
-      </h1>
-
-      <div class="explore-cluster">
-        <div class="button-wrap wrap-hero-pill">
-          <button
-            type="button"
-            class="code2-btn"
-            id="heroExploreBtn"
-            aria-expanded="false"
-            aria-controls="heroGooDropdown"
-          >
-            <span>
-              <span>Explore Versions</span>
-              <svg class="minimal-arrow" viewBox="0 0 24 24">
-                <polyline points="6 9 12 15 18 9" />
-              </svg>
-            </span>
-          </button>
-          <div class="button-shadow"></div>
+    <aside id="sidebar" class="glass">
+        <div class="sidebar-header">
+            <div class="brand-container">
+                <img src="LEVIANICON.png" id="top-left-logo" alt="Necro AI Logo">
+                <span class="brand-name">NECRO AI</span>
+            </div>
         </div>
 
-        <div class="goo-dropdown" id="heroGooDropdown">
-          <div class="goo-items" id="heroVersionItems"></div>
+        <button type="button" class="c2-btn glass-btn" onclick="startNewChat()"><span class="c2-label">+ New Chat</span></button>
+
+        <div id="history-list"></div>
+
+        <div class="sidebar-footer">
+            <button type="button" class="c2-btn glass-btn settings-btn" onclick="openSettings()">
+                <span class="c2-label">
+                    <span class="settings-icon-wrapper">
+                        <img id="settings-img" src="settingsb.png" class="settings-icon" alt="Settings">
+                    </span>
+                    <span>Settings</span>
+                </span>
+            </button>
+            <button type="button" class="c2-btn glass-btn" onclick="exportCurrentChat()"><span class="c2-label">📥 Export Chat Log</span></button>
         </div>
-      </div>
-    </section>
+    </aside>
 
-    <section class="version-stage" id="versionStage" aria-live="polite">
-      <h1 class="version-hero-title ltr-reveal" id="versionHeroTitle">VERSION 1</h1>
-      <p class="version-description ltr-reveal" id="versionDescription">
-        The very first version. Not the best but it's a start.
-      </p>
+    <main id="main-content">
+        <div id="landing-ui">
+            <h2 id="beta-text">GOLD &amp; AURA EDITION</h2>
+            <img src="LEVIANICON.png" id="hero-logo-center" alt="Necro AI Center">
+            <h1 id="hero-text">How can Necro AI help you today?</h1>
+        </div>
 
-      <div class="button-wrap wrap-version-launch ltr-reveal" id="versionLaunchWrap">
-        <a
-          href="LevianV1.html"
-          class="code2-btn"
-          id="versionLaunchBtn"
-        >
-          <span id="versionLaunchLabel">LAUNCH VERSION 1</span>
-        </a>
-        <div class="button-shadow"></div>
-      </div>
-    </section>
-  </main>
+        <div id="chat-stream"></div>
 
-  <script type="module">
-    import gsap from "https://esm.sh/gsap@3.13.0";
+        <div id="input-container" class="glass" onclick="focusInput(event)">
+            <textarea id="userInput" placeholder="Talk with Necro AI..." rows="1" oninput="autoResize(this)" onkeydown="handleInput(event)"></textarea>
+            <div class="controls">
+                <span class="c2-btn model-pill" aria-label="Active model: Aurum">
+                    <span class="c2-label">✦ Aurum</span>
+                </span>
 
-    const VERSIONS = [
-      {
-        id: "v1",
-        shortLabel: "V1",
-        dropdownLabel: "Levian AI V1",
-        heroTitle: "VERSION 1",
-        description: "The very first version. Not the best but it's a start.",
-        launchText: "LAUNCH VERSION 1",
-        href: "LevianV1.html"
-      },
-      {
-        id: "v2",
-        shortLabel: "V2",
-        dropdownLabel: "LEVIAN AI V2",
-        heroTitle: "VERSION 2",
-        description: "Improvements. Looks clean but we can do better.",
-        launchText: "LAUNCH VERSION 2",
-        href: "LevianV2.html"
-      }
-    ];
+                <button type="button" class="c2-btn send-btn" onclick="sendMessage(event)" aria-label="Send message">
+                    <span class="c2-label">
+                        <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </main>
 
-    gsap.set("#gooBlur", { attr: { stdDeviation: 8 } });
-    gsap.set("#gooMatrix", {
-      attr: {
-        values: `
-          1 0 0 0 0
-          0 1 0 0 0
-          0 0 1 0 0
-          0 0 0 18 -8
-        `
-      }
-    });
+    <div id="settings-modal" class="modal-overlay" onclick="closeSettingsOuter(event)">
+        <div class="settings-card glass" onclick="event.stopPropagation()">
+            <div class="settings-header">
+                <span class="settings-title">Settings Panel</span>
+                <button type="button" class="c2-btn close-modal" onclick="closeSettings()" aria-label="Close settings"><span class="c2-label">✕</span></button>
+            </div>
 
-    const ribbonShell = document.getElementById("ribbonShell");
-    const topBannerInner = document.getElementById("topBannerInner");
-    const leftTaskbarInner = document.getElementById("leftTaskbarInner");
-    const taskbarDock = document.getElementById("taskbarDock");
+            <div class="settings-section">
+                <span class="settings-label">THEME</span>
+                <div class="locked-theme-badge">
+                    <span class="gold-dot"></span>
+                    <span>Gold &amp; Aura Light (Locked)</span>
+                </div>
+            </div>
 
-    const heroStage = document.getElementById("heroStage");
-    const versionStage = document.getElementById("versionStage");
-    const versionHeroTitle = document.getElementById("versionHeroTitle");
-    const versionDescription = document.getElementById("versionDescription");
-    const versionLaunchBtn = document.getElementById("versionLaunchBtn");
-    const versionLaunchLabel = document.getElementById("versionLaunchLabel");
+            <div class="settings-section">
+                <span class="settings-label">MODEL</span>
+                <div class="locked-theme-badge">
+                    <span>✦ Aurum</span>
+                </div>
+            </div>
 
-    const heroBtn = document.getElementById("heroExploreBtn");
-    const heroDrop = document.getElementById("heroGooDropdown");
-    const bannerBtn = document.getElementById("bannerExploreBtn");
-    const bannerDrop = document.getElementById("bannerGooDropdown");
+            <div class="settings-section" style="border-top:1px solid var(--glass-border); padding-top:15px;">
+                <span class="settings-label">ARCHIVES &amp; DATA</span>
+                <button type="button" class="c2-btn glass-btn" style="color:#b42318;" onclick="clearAllChats()"><span class="c2-label">Clear All Saved Conversations</span></button>
+            </div>
+        </div>
+    </div>
 
-    let activeVersionId = null;
-    let isTaskbarMode = false;
-    let isTransitioning = false;
+    <script>
+        const WORKER_URL = "https://necro-ai-worker.abrariftikhar2012.workers.dev/";
+        const MODEL_NAME = "Aurum";
 
-    function setDropdown(btn, drop, open) {
-      btn.setAttribute("aria-expanded", String(open));
-      drop.classList.toggle("is-open", open);
-    }
+        let sessions = JSON.parse(localStorage.getItem('necro_sessions') || '[]');
+        let activeSessionId = null;
 
-    function closeAllDropdowns() {
-      setDropdown(heroBtn, heroDrop, false);
-      setDropdown(bannerBtn, bannerDrop, false);
-    }
+        const codeBlockStore = new Map();
+        let codeBlockCounter = 0;
 
-    function buildMenus() {
-      const dropdownTargets = [
-        document.getElementById("heroVersionItems"),
-        document.getElementById("bannerVersionItems")
-      ];
+        const body = document.body;
+        const stream = document.getElementById('chat-stream');
+        const input = document.getElementById('userInput');
+        const historyList = document.getElementById('history-list');
 
-      dropdownTargets.forEach((container) => {
-        container.innerHTML = "";
-        VERSIONS.forEach((ver, idx) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "wog-drop-btn";
-          btn.textContent = ver.dropdownLabel;
-          btn.style.setProperty("--idx", idx);
-          btn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            selectVersion(ver.id);
-          });
-          container.appendChild(btn);
-        });
-      });
-
-      taskbarDock.innerHTML = "";
-      VERSIONS.forEach((ver) => {
-        const wrap = document.createElement("div");
-        wrap.className = "button-wrap taskbar-item-wrap";
-        wrap.dataset.versionId = ver.id;
-
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "code2-btn taskbar-square-btn";
-        btn.setAttribute("aria-label", ver.heroTitle);
-
-        const span = document.createElement("span");
-        span.textContent = ver.shortLabel;
-
-        const shadow = document.createElement("div");
-        shadow.className = "button-shadow";
-
-        btn.appendChild(span);
-        wrap.appendChild(btn);
-        wrap.appendChild(shadow);
-
-        btn.addEventListener("click", () => {
-          selectVersion(ver.id);
-        });
-
-        taskbarDock.appendChild(wrap);
-      });
-    }
-
-    buildMenus();
-
-    function updateTaskbarHighlight(versionId) {
-      document.querySelectorAll(".taskbar-item-wrap").forEach((el) => {
-        el.classList.toggle("is-active", el.dataset.versionId === versionId);
-      });
-    }
-
-    function animateVersionContentIn(ver) {
-      versionHeroTitle.textContent = ver.heroTitle;
-      versionDescription.textContent = ver.description;
-      versionLaunchBtn.href = ver.href;
-      versionLaunchLabel.textContent = ver.launchText;
-
-      const revealEls = versionStage.querySelectorAll(".ltr-reveal");
-      gsap.killTweensOf(revealEls);
-      gsap.set(revealEls, {
-        opacity: 0,
-        x: -36,
-        clipPath: "inset(0 100% 0 0)"
-      });
-
-      gsap.to(revealEls, {
-        opacity: 1,
-        x: 0,
-        clipPath: "inset(0 0% 0 0)",
-        duration: 0.65,
-        stagger: 0.11,
-        ease: "power3.out"
-      });
-    }
-
-    function selectVersion(versionId) {
-      const ver = VERSIONS.find((v) => v.id === versionId);
-      if (!ver || isTransitioning) return;
-
-      closeAllDropdowns();
-      activeVersionId = versionId;
-      updateTaskbarHighlight(versionId);
-
-      if (isTaskbarMode) {
-        animateVersionContentIn(ver);
-        return;
-      }
-
-      isTransitioning = true;
-      const railSize = getComputedStyle(document.documentElement)
-        .getPropertyValue("--rail-size")
-        .trim() || "84px";
-
-      const tl = gsap.timeline({
-        onComplete: () => {
-          isTaskbarMode = true;
-          isTransitioning = false;
+        function init() {
+            document.documentElement.setAttribute('data-theme', 'gold-aura-light');
+            renderHistorySidebar();
+            startNewChat();
         }
-      });
 
-      tl.add(() => {
-        topBannerInner.classList.add("is-wiped");
-      })
-        .to(
-          heroStage,
-          {
-            opacity: 0,
-            y: -14,
-            duration: 0.24,
-            ease: "power2.in"
-          },
-          0
-        )
-        .to(
-          ribbonShell,
-          {
-            width: railSize,
-            duration: 0.42,
-            ease: "power3.inOut"
-          },
-          0.16
-        )
-        .add(() => {
-          topBannerInner.classList.add("is-hidden");
-          heroStage.classList.add("is-hidden");
-          document.body.classList.add("mode-version");
-          ribbonShell.classList.add("is-vertical");
-          leftTaskbarInner.classList.add("is-visible");
-          versionStage.classList.add("is-visible");
-        })
-        .to(ribbonShell, {
-          height: "100vh",
-          duration: 0.46,
-          ease: "power3.out"
-        })
-        .to(
-          ".taskbar-item-wrap",
-          {
-            opacity: 1,
-            x: 0,
-            scale: 1,
-            duration: 0.36,
-            stagger: 0.08,
-            ease: "back.out(1.6)"
-          },
-          "-=0.22"
-        )
-        .add(() => {
-          animateVersionContentIn(ver);
-        }, "-=0.18");
-    }
-
-    function returnHome(e) {
-      if (e) e.preventDefault();
-      closeAllDropdowns();
-      if (!isTaskbarMode || isTransitioning) return;
-
-      isTransitioning = true;
-      activeVersionId = null;
-      updateTaskbarHighlight(null);
-
-      const railSize = getComputedStyle(document.documentElement)
-        .getPropertyValue("--rail-size")
-        .trim() || "84px";
-
-      const tl = gsap.timeline({
-        onComplete: () => {
-          isTaskbarMode = false;
-          isTransitioning = false;
-          gsap.set(ribbonShell, { clearProps: "width,height" });
+        function saveStateToStorage() {
+            localStorage.setItem('necro_sessions', JSON.stringify(sessions));
         }
-      });
 
-      tl.to(".taskbar-item-wrap", {
-        opacity: 0,
-        x: -16,
-        scale: 0.85,
-        duration: 0.2,
-        stagger: 0.04
-      })
-        .to(
-          versionStage,
-          {
-            opacity: 0,
-            duration: 0.2
-          },
-          0
-        )
-        .to(ribbonShell, {
-          height: railSize,
-          duration: 0.38,
-          ease: "power3.inOut"
-        })
-        .add(() => {
-          leftTaskbarInner.classList.remove("is-visible");
-          versionStage.classList.remove("is-visible");
-          gsap.set(versionStage, { clearProps: "opacity" });
-          ribbonShell.classList.remove("is-vertical");
-          document.body.classList.remove("mode-version");
-          topBannerInner.classList.remove("is-hidden");
-          heroStage.classList.remove("is-hidden");
-        })
-        .to(ribbonShell, {
-          width: "100vw",
-          duration: 0.44,
-          ease: "power3.out"
-        })
-        .add(() => {
-          topBannerInner.classList.remove("is-wiped");
-        }, "-=0.2")
-        .fromTo(
-          heroStage,
-          { opacity: 0, y: 12 },
-          { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" },
-          "-=0.2"
-        );
-    }
+        function startNewChat() {
+            activeSessionId = null;
+            stream.innerHTML = '';
+            body.classList.remove('chat-active');
+            renderHistorySidebar();
+        }
 
-    document.getElementById("logoHomeBtn").addEventListener("click", returnHome);
-    document.getElementById("brandTitleHome").addEventListener("click", returnHome);
+        function renderHistorySidebar() {
+            historyList.innerHTML = '';
+            sessions.forEach(session => {
+                const isActive = String(session.id) === String(activeSessionId) ? 'active' : '';
+                const item = document.createElement('div');
+                item.className = `c2-btn history-item ${isActive}`;
+                item.style.cursor = 'pointer';
 
-    heroBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const open = !heroDrop.classList.contains("is-open");
-      setDropdown(bannerBtn, bannerDrop, false);
-      setDropdown(heroBtn, heroDrop, open);
-    });
+                const label = document.createElement('span');
+                label.className = 'c2-label';
 
-    bannerBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const open = !bannerDrop.classList.contains("is-open");
-      setDropdown(heroBtn, heroDrop, false);
-      setDropdown(bannerBtn, bannerDrop, open);
-    });
+                const titleSpan = document.createElement('span');
+                titleSpan.className = 'history-item-title';
+                titleSpan.title = session.title || 'Untitled Chat';
+                titleSpan.textContent = session.title || 'Untitled Chat';
 
-    document.addEventListener("click", () => {
-      closeAllDropdowns();
-    });
-  </script>
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'c2-btn delete-btn';
+                delBtn.title = 'Delete';
+                delBtn.innerHTML = '<span class="c2-label">✕</span>';
+                delBtn.addEventListener('click', (event) => deleteSession(session.id, event));
+
+                label.appendChild(titleSpan);
+                label.appendChild(delBtn);
+                item.appendChild(label);
+
+                item.addEventListener('click', () => loadSession(session.id));
+                historyList.appendChild(item);
+            });
+        }
+
+        function loadSession(id) {
+            const session = sessions.find(s => String(s.id) === String(id));
+            if (!session) return;
+
+            activeSessionId = session.id;
+            stream.innerHTML = '';
+            body.classList.add('chat-active');
+
+            const messages = Array.isArray(session.messages) ? session.messages : [];
+            messages.forEach(msg => {
+                if (msg.role === 'user') {
+                    stream.innerHTML += `
+                        <div class="msg-wrapper user-wrapper">
+                            <div class="msg user">${formatMarkdown(msg.text)}</div>
+                        </div>`;
+                } else {
+                    stream.innerHTML += `
+                        <div class="msg-wrapper">
+                            <img src="LEVIANICON.png" class="ai-avatar" alt="Necro AI">
+                            <div class="msg ai">${formatMarkdown(msg.text)}</div>
+                        </div>`;
+                }
+            });
+
+            stream.scrollTop = stream.scrollHeight;
+            renderHistorySidebar();
+        }
+
+        function deleteSession(id, event) {
+            event.stopPropagation();
+            const target = sessions.find(s => s.id === id);
+            const label = target ? `"${target.title}"` : "this chat";
+            if (!confirm(`Delete ${label}?`)) return;
+
+            sessions = sessions.filter(s => s.id !== id);
+            saveStateToStorage();
+            if (activeSessionId === id) {
+                startNewChat();
+            } else {
+                renderHistorySidebar();
+            }
+        }
+
+        function clearAllChats() {
+            if (confirm("Are you sure you want to delete all saved conversations?")) {
+                sessions = [];
+                saveStateToStorage();
+                startNewChat();
+                closeSettings();
+            }
+        }
+
+        function exportCurrentChat() {
+            if (!activeSessionId) {
+                alert("Start or open a conversation before exporting.");
+                return;
+            }
+            const session = sessions.find(s => s.id === activeSessionId);
+            if (!session) return;
+
+            const txtContent = (session.messages || [])
+                .map(msg => `${msg.role === 'user' ? 'User' : 'Necro AI'}: ${msg.text}`)
+                .join('\n\n');
+
+            const blob = new Blob([txtContent], { type: "text/plain" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `NecroAI_${session.title.replace(/[^a-z0-9]/gi, '_')}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function buildConversationPrompt(messages) {
+            return messages
+                .map(m => `${m.role === 'user' ? 'User' : 'Necro AI'}: ${m.text}`)
+                .join('\n\n');
+        }
+
+        async function sendMessage(e) {
+            if (e) e.stopPropagation();
+
+            const text = input.value.trim();
+            if (!text) return;
+
+            if (activeSessionId === null) {
+                const newId = Date.now().toString();
+                const newSession = {
+                    id: newId,
+                    title: text.substring(0, 28) + (text.length > 28 ? "..." : ""),
+                    messages: []
+                };
+                sessions.unshift(newSession);
+                activeSessionId = newId;
+                saveStateToStorage();
+            }
+
+            if (!body.classList.contains('chat-active')) {
+                body.classList.add('chat-active');
+            }
+
+            const currentSession = sessions.find(s => s.id === activeSessionId);
+
+            stream.innerHTML += `
+                <div class="msg-wrapper user-wrapper">
+                    <div class="msg user">${formatMarkdown(text)}</div>
+                </div>`;
+
+            input.value = '';
+            input.style.height = 'auto';
+            stream.scrollTop = stream.scrollHeight;
+
+            currentSession.messages.push({ role: "user", text });
+            saveStateToStorage();
+            renderHistorySidebar();
+
+            const aiMsgId = "ai-msg-" + Date.now();
+            const aiAvatarId = "ai-avatar-" + Date.now();
+            const requestSessionId = activeSessionId;
+
+            stream.innerHTML += `
+                <div class="msg-wrapper">
+                    <img src="LEVIANICON.png" id="${aiAvatarId}" class="ai-avatar thinking" alt="Necro AI">
+                    <div class="msg ai" id="${aiMsgId}"></div>
+                </div>`;
+            stream.scrollTop = stream.scrollHeight;
+
+            try {
+                const promptPayload = currentSession.messages.length === 1
+                    ? text
+                    : buildConversationPrompt(currentSession.messages);
+
+                const res = await fetch(WORKER_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        prompt: promptPayload,
+                        model: MODEL_NAME
+                    })
+                });
+
+                const data = await res.json();
+                let aiResponse = "";
+                let validPayload = false;
+
+                if (typeof data.AI_REPLY === "string") {
+                    aiResponse = data.AI_REPLY;
+                    validPayload = true;
+                } else if (data.error) {
+                    aiResponse = `Error: ${typeof data.error === "string" ? data.error : JSON.stringify(data.error)}`;
+                } else {
+                    aiResponse = "Unexpected response format from Necro AI worker.";
+                }
+
+                if (activeSessionId === requestSessionId) {
+                    document.getElementById(aiAvatarId).classList.remove('thinking');
+                    const targetElement = document.getElementById(aiMsgId);
+                    runFastTypewriter(targetElement, aiResponse, requestSessionId);
+                }
+
+                if (validPayload) {
+                    currentSession.messages.push({ role: "assistant", text: aiResponse });
+                    saveStateToStorage();
+                }
+            } catch (err) {
+                if (activeSessionId === requestSessionId) {
+                    document.getElementById(aiAvatarId).classList.remove('thinking');
+                    document.getElementById(aiMsgId).innerHTML = `<span style="color:#b42318;">Network Failure: ${escapeHtml(err.message)}</span>`;
+                }
+            }
+        }
+
+        function openSettings() { document.getElementById('settings-modal').classList.add('active'); }
+        function closeSettings() { document.getElementById('settings-modal').classList.remove('active'); }
+        function closeSettingsOuter(e) { if (e.target.id === 'settings-modal') closeSettings(); }
+
+        function autoResize(el) {
+            el.style.height = 'auto';
+            el.style.height = el.scrollHeight + 'px';
+        }
+
+        function handleInput(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage(e);
+            }
+        }
+
+        function focusInput(e) {
+            if (e.target.tagName !== 'BUTTON' && !e.target.closest('button')) {
+                input.focus();
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function normalizeCodeFormat(rawLang) {
+            const clean = (rawLang || '').trim().toLowerCase();
+            const map = {
+                html: { label: 'HTML', ext: 'html' },
+                js: { label: 'JS', ext: 'js' },
+                javascript: { label: 'JS', ext: 'js' },
+                ts: { label: 'TS', ext: 'ts' },
+                py: { label: 'Python', ext: 'py' },
+                json: { label: 'JSON', ext: 'json' },
+                css: { label: 'CSS', ext: 'css' }
+            };
+            return map[clean] || (clean ? { label: clean.toUpperCase(), ext: clean } : { label: 'CODE', ext: 'txt' });
+        }
+
+        function copyCodeBlock(blockId, btnEl) {
+            const entry = codeBlockStore.get(blockId);
+            if (!entry) return;
+            navigator.clipboard?.writeText(entry.code).then(() => {
+                const label = btnEl.querySelector('.c2-label');
+                if (label) {
+                    const prev = label.textContent;
+                    label.textContent = 'Copied!';
+                    setTimeout(() => { label.textContent = prev; }, 1400);
+                }
+            });
+        }
+
+        function downloadCodeBlock(blockId) {
+            const entry = codeBlockStore.get(blockId);
+            if (!entry) return;
+            const blob = new Blob([entry.code], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `necro_snippet_${blockId}.${entry.ext || 'txt'}`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function formatInlineText(str) {
+            let clean = escapeHtml(str);
+            clean = clean.replace(/`([^`\n]+)`/g, '<code class="inline-code">$1</code>');
+            clean = clean.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+            clean = clean.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+            return clean.replace(/\n/g, '<br>');
+        }
+
+        function formatMarkdown(str) {
+            const codeBlocks = [];
+            const fenceRegex = /```([a-zA-Z0-9#+_-]*)[ \t]*\r?\n?([\s\S]*?)(?:```|$)/g;
+            const withPlaceholders = String(str).replace(fenceRegex, (_, lang, codeBody) => {
+                const trimmedCode = codeBody.replace(/\r?\n$/, '');
+                const fmt = normalizeCodeFormat(lang);
+                const blockId = 'cb_' + (++codeBlockCounter);
+                codeBlockStore.set(blockId, { code: trimmedCode, ext: fmt.ext });
+                const idx = codeBlocks.length;
+                codeBlocks.push(`
+                    <div class="code-block-box">
+                        <div class="code-block-header">
+                            <span class="code-lang-badge">${escapeHtml(fmt.label)}</span>
+                            <div class="code-block-actions">
+                                <button type="button" class="c2-btn code-action-btn" onclick="copyCodeBlock('${blockId}', this)"><span class="c2-label">Copy</span></button>
+                                <button type="button" class="c2-btn code-action-btn" onclick="downloadCodeBlock('${blockId}')"><span class="c2-label">Download</span></button>
+                            </div>
+                        </div>
+                        <pre class="code-block-pre"><code>${escapeHtml(trimmedCode)}</code></pre>
+                    </div>
+                `);
+                return `@@CODEBLOCK_${idx}@@`;
+            });
+
+            let formatted = formatInlineText(withPlaceholders);
+            formatted = formatted.replace(/@@CODEBLOCK_(\d+)@@/g, (_, idx) => codeBlocks[Number(idx)] || '');
+            return formatted;
+        }
+
+        function runFastTypewriter(targetElement, fullRawText, sessionIdCheck) {
+            let i = 0;
+            targetElement.innerHTML = '<span class="text-payload"></span><span class="typing-cursor">|</span>';
+            const payloadContainer = targetElement.querySelector('.text-payload');
+            const cursorBlock = targetElement.querySelector('.typing-cursor');
+            const step = fullRawText.length > 1000 ? 24 : fullRawText.length > 300 ? 8 : 3;
+
+            const printClock = setInterval(() => {
+                if (activeSessionId !== sessionIdCheck) {
+                    clearInterval(printClock);
+                    return;
+                }
+                i += step;
+                payloadContainer.innerHTML = formatMarkdown(fullRawText.slice(0, i));
+                stream.scrollTop = stream.scrollHeight;
+                if (i >= fullRawText.length) {
+                    clearInterval(printClock);
+                    if (cursorBlock) cursorBlock.remove();
+                }
+            }, 6);
+        }
+
+        init();
+    </script>
 </body>
 </html>
